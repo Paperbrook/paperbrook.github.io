@@ -1,0 +1,132 @@
+/* Retícula de 8 columnas y línea base de 24 (1.5rem). Todas las alturas y separaciones son múltiplos de la línea. */
+@font-face {
+  font-family: Literata;
+  src: url("../fuentes/literata.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --linea: 1.5rem;
+  --fondo: #dcebe4;
+  --hoja: #fff;
+  --texto: #0e221e;
+  --texto-2: #435a53;
+  --acento: #0b5f55;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0f1c1a;
+    --hoja: #172826;
+    --texto: #e9f3ef;
+    --texto-2: #a3b9b2;
+    --acento: #74d9c4;
+  }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { text-size-adjust: 100%; scroll-padding-top: 3rem; }
+
+body {
+  container-type: inline-size;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 400 1.0625rem/var(--linea) Literata, "Sitka Text", Georgia, serif;
+  font-optical-sizing: auto;
+}
+
+/* Margen de la mancha: 144 con 1440 de ancho y 24 como mínimo. */
+.barra, .hoja, .pie { --margen: max(1.5rem, (100cqw - 72rem) / 2); }
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  column-gap: var(--linea);
+}
+
+/* La barra superior: la franja verde de la ventana de Paperbrook. */
+.barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--linea);
+  min-height: 3rem;
+  padding-inline: var(--margen);
+}
+
+.barra .marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--texto);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.marca img { width: 1.5rem; height: 1.5rem; }
+
+/* La hoja empieza una línea antes de la primera columna y llega hasta el borde derecho, como la del lector. */
+.hoja {
+  margin-left: calc(var(--margen) - 1.5rem);
+  padding: var(--linea) var(--margen) 6rem 1.5rem;
+  background: var(--hoja);
+  border-radius: 0.5rem 0 0 0.5rem;
+}
+
+h1, h2 { font-weight: 600; letter-spacing: -0.025em; text-wrap: balance; }
+h1 { font-size: 3.5rem; line-height: 4rem; }
+h2 { font-size: 2.5rem; line-height: 3rem; }
+h1, h2 { grid-column: 1 / -1; margin-bottom: 3rem; }
+
+.ficha { grid-column: 1 / 3; color: var(--texto-2); font-size: 1rem; }
+.ficha strong { display: block; color: var(--texto); font-weight: 600; }
+.texto { grid-column: 3 / 7; max-width: 60ch; }
+.texto > * + * { margin-top: var(--linea); }
+
+a { color: var(--acento); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+.barra a, .pie a { display: inline-block; padding-block: 0.75rem; }
+:focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 2px; }
+
+img { display: block; max-width: 100%; height: auto; }
+
+.pie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 3rem;
+  padding: var(--linea) var(--margen) 3rem;
+  color: var(--texto-2);
+  font-size: 1rem;
+}
+
+.pie p { width: 100%; }
+
+/* Política de privacidad y página 404. */
+.documento h1 { font-size: 2.5rem; line-height: 3rem; }
+.documento h2 { margin: 3rem 0 0; font-size: 1.25rem; line-height: 1.5rem; letter-spacing: 0; }
+.documento ul { padding-left: 1.5rem; }
+.documento li + li { margin-top: 0.75rem; }
+.documento { min-height: calc(100vh - 10rem); }
+
+@media (max-width: 64rem) {
+  .rejilla { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ficha { grid-column: 1; }
+  .texto { grid-column: 2 / -1; }
+}
+
+@media (max-width: 40rem) {
+  .rejilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ficha, .texto { grid-column: 1 / -1; }
+  .ficha { margin-bottom: var(--linea); }
+  .hoja { border-radius: 0.5rem 0.5rem 0 0; padding-bottom: 4.5rem; }
+  h1 { font-size: 2.5rem; line-height: 3rem; }
+  h2, .documento h1 { font-size: 2rem; line-height: 2.25rem; }
+  h1, h2 { margin-bottom: var(--linea); }
+}
+
+@media (forced-colors: active) {
+  .hoja { border: 1px solid CanvasText; }
+}

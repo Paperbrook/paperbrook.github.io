@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es" class="sin-guion">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Paperbrook, lector de noticias para Windows</title>
+  <meta name="description" content="Paperbrook reúne en una ventana los artículos nuevos de las webs que sigues, y traduce los que están en inglés en tu propio equipo. Gratis, para Windows.">
+  <link rel="canonical" href="https://paperbrook.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Paperbrook, lector de noticias para Windows">
+  <meta property="og:description" content="Lee las webs que sigues sin ir a buscarlas.">
+  <meta property="og:url" content="https://paperbrook.github.io/">
+  <meta property="og:image" content="https://paperbrook.github.io/img/compartir.png">
+  <meta property="og:image:alt" content="Ventana de Paperbrook, con las fuentes, la lista de artículos y un artículo abierto">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
+  <link rel="preload" href="fuentes/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/portada.css">
+  <script src="js/portada.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="./"><img src="img/icono.svg" width="26" height="26" alt="">Paperbrook</a>
+    <a class="seccion" href="#traduccion">Traducción</a>
+    <a class="seccion" href="#lectura">Lectura</a>
+    <a href="#privacidad">Privacidad</a>
+  </header>
+
+  <main>
+    <section class="escena apertura">
+      <canvas aria-hidden="true"></canvas>
+      <h1>Lee las webs que sigues sin ir a buscarlas</h1>
+      <p class="entrada">Paperbrook reúne en tu Windows lo último que han publicado, para que solo tengas que sentarte a leer.</p>
+      <p class="pronto">Próximamente en la Microsoft Store, gratis</p>
+      <picture class="ventana">
+          <source media="(max-width: 40rem)" type="image/avif" srcset="img/ventana-movil-claro-560.avif 560w, img/ventana-movil-claro-1045.avif 1045w" sizes="calc(100vw - 48px)" width="1045" height="992">
+          <source media="(max-width: 40rem)" type="image/webp" srcset="img/ventana-movil-claro-560.webp 560w, img/ventana-movil-claro-1045.webp 1045w" sizes="calc(100vw - 48px)" width="1045" height="992">
+          <source type="image/avif" srcset="img/ventana-claro-800.avif 800w, img/ventana-claro-1152.avif 1152w, img/ventana-claro-1798.avif 1798w" sizes="min(100vw - 48px, 1152px)">
+          <img src="img/ventana-claro-1152.webp" srcset="img/ventana-claro-800.webp 800w, img/ventana-claro-1152.webp 1152w, img/ventana-claro-1798.webp 1798w" sizes="min(100vw - 48px, 1152px)" width="1798" height="1092" fetchpriority="high" alt="Un artículo abierto en Paperbrook, con el título grande, el nombre de la fuente y el autor a un lado, el texto en una columna y una ilustración">
+        </picture>
+    </section>
+
+    <section class="escena declaracion">
+      <p><span>Ese</span> <span>blog</span> <span>que</span> <span>te</span> <span>encanta.</span> <span>El</span> <span>periódico</span> <span>de</span> <span>tu</span> <span>ciudad.</span> <span>La</span> <span>web</span> <span>de</span> <span>recetas</span> <span>que</span> <span>siempre</span> <span>olvidas</span> <span>mirar.</span> <span>Paperbrook</span> <span>te</span> <span>trae</span> <span>lo</span> <span>nuevo</span> <span>de</span> <span>todos,</span> <span>lo</span> <span>ordena</span> <span>por</span> <span>fecha</span> <span>y</span> <span>recuerda</span> <span>lo</span> <span>que</span> <span>te</span> <span>queda</span> <span>por</span> <span>leer.</span></p>
+    </section>
+
+    <section class="escena faro" id="traduccion" aria-label="Traducción">
+      <div class="texto">
+        <h2>Lo escribieron en inglés. Léelo en español.</h2>
+        <p class="entrada">Pulsa «Traducir» y el artículo cambia de idioma en unos segundos. Ocurre en tu equipo, también sin conexión.</p>
+      </div>
+      <div class="carta">
+        <article class="en" lang="en">
+          <h3>How to tell one lighthouse from another at night</h3>
+          <p class="fuente">Harbour Light</p>
+          <div class="cuerpo">
+            <p>From the deck of a ship, every lighthouse looks the same: a white point on a black coast. What sets them apart is rhythm. Each light repeats its own pattern of flashes and pauses, and no two neighbours share the same one.</p>
+          </div>
+        </article>
+        <article class="es">
+          <h3>Cómo distinguir un faro de otro por la noche</h3>
+          <p class="fuente">Harbour Light. Traducción automática, puede contener errores</p>
+          <div class="cuerpo">
+            <p>Desde la cubierta de un barco, cada faro se ve igual: un punto blanco en una costa negra. Lo que los diferencia es el ritmo. Cada luz repite su propio patrón de destellos y pausas, y no hay dos vecinos que compartan el mismo.</p>
+          </div>
+        </article>
+        <div class="haz" aria-hidden="true"></div>
+      </div>
+      <div class="mando">
+        <button class="boton" type="button">Traducir</button>
+        <p>Es la traducción real de Paperbrook, sin retocar</p>
+      </div>
+    </section>
+
+    <section class="escena dia" id="lectura">
+      <div>
+        <h2>De día y de noche</h2>
+        <p class="entrada">Una hoja limpia y una buena letra, venga de donde venga el artículo. Cuando Windows se oscurece, Paperbrook también. Arrastra para verlo.</p>
+      </div>
+      <div class="comparador">
+        <picture>
+          <source type="image/avif" srcset="img/lectura-claro-564.avif 564w, img/lectura-claro-1060.avif 1060w" sizes="(max-width: 56rem) 100vw, 640px">
+          <img src="img/lectura-claro-1060.webp" srcset="img/lectura-claro-564.webp 564w, img/lectura-claro-1060.webp 1060w" sizes="(max-width: 56rem) 100vw, 640px" width="1060" height="992" loading="lazy" alt="Un artículo en Paperbrook con el tema claro">
+        </picture>
+        <picture>
+          <source type="image/avif" srcset="img/lectura-oscuro-564.avif 564w, img/lectura-oscuro-1060.avif 1060w" sizes="(max-width: 56rem) 100vw, 640px">
+          <img class="noche" src="img/lectura-oscuro-1060.webp" srcset="img/lectura-oscuro-564.webp 564w, img/lectura-oscuro-1060.webp 1060w" sizes="(max-width: 56rem) 100vw, 640px" width="1060" height="992" loading="lazy" alt="El mismo artículo con el tema oscuro">
+        </picture>
+        <span class="tirador" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+        <input type="range" min="0" max="100" value="62" autocomplete="off" aria-label="Comparar el tema claro y el oscuro">
+      </div>
+    </section>
+
+    <section class="escena mosaico">
+      <h2>A tu manera, desde el primer día</h2>
+      <div class="piezas">
+        <div class="pieza carpetas">
+          <h3>Cada cosa en su carpeta</h3>
+          <p>Las noticias por un lado y los caprichos por otro. Abre solo lo que te apetece ahora, y busca cualquier artículo por una palabra que recuerdes.</p>
+          <picture>
+            <source type="image/avif" srcset="img/orden-claro-736.avif">
+            <img src="img/orden-claro-736.webp" width="736" height="700" loading="lazy" alt="Panel de fuentes con seis carpetas y la lista de artículos de la de Ciencia">
+          </picture>
+        </div>
+        <div class="pieza tamano">
+          <h3>La letra, como la quieras</h3>
+          <div class="muestra"><span>Normal</span></div>
+          <input type="range" min="0" max="4" value="2" autocomplete="off" aria-label="Tamaño del texto">
+          <p>Cinco tamaños para el artículo.</p>
+        </div>
+        <div class="pieza destacado">
+          <svg viewBox="0 0 24 24" fill="#3d2c00" aria-hidden="true"><path d="m12 2 3 6.500 7 .8-5.200 4.800 1.400 7L12 17.600l-6.200 3.500 1.400-7L2 9.300l7-.8z"/></svg>
+          <h3>Guarda los que merecen otra lectura</h3>
+          <p>Destácalos y los tendrás siempre a mano.</p>
+        </div>
+        <div class="pieza teclado">
+          <div class="teclas" aria-hidden="true"><kbd>Espacio</kbd><kbd>N</kbd><kbd>S</kbd><kbd>T</kbd></div>
+          <h3>Sin soltar el teclado</h3>
+          <p>Espacio avanza y pasa al siguiente, N salta al próximo sin leer, S destaca y T traduce.</p>
+        </div>
+        <div class="pieza mudanza">
+          <div class="opml" aria-hidden="true">.opml</div>
+          <h3>Tráete lo que ya sigues</h3>
+          <p>Importa las suscripciones de tu lector de siempre. Y si un día te vas, te las llevas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="escena privado" id="privacidad">
+      <h2>Lo que lees es cosa tuya</h2>
+      <div class="columnas">
+        <p class="entrada">No hay que crear una cuenta. No hay anuncios de Paperbrook ni estadísticas de uso. Tus suscripciones y lo que has leído se quedan en tu equipo.</p>
+        <p class="entrada">Paperbrook va directamente a cada web a por sus artículos, como haría tu navegador. Está todo explicado en la <a href="privacidad/">política de privacidad</a>.</p>
+      </div>
+    </section>
+
+    <section class="escena cierre">
+      <img src="img/icono.svg" width="128" height="128" alt="">
+      <h2>Ponte a leer</h2>
+      <p class="entrada">Gratis. Próximamente en la Microsoft Store.</p>
+      <p class="requisitos">Para Windows 11 y Windows 10 (versión 2004 o posterior) de 64 bits, x64. En español. Lee fuentes RSS, Atom y JSON Feed.</p>
+      <p class="autor">Soy Sergio y hago Paperbrook. Si algo no te funciona o echas algo en falta, escríbeme a <a href="mailto:paperbrook.app@gmail.com">paperbrook.app@gmail.com</a>.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <nav aria-label="Pie">
+      <a href="privacidad/">Política de privacidad</a>
+      <a href="fuentes/OFL.txt">Licencia de la tipografía Literata</a>
+    </nav>
+    <p>© 2026 Sergio JZ. Las licencias de los componentes se pueden leer en la aplicación. Windows y Microsoft Store son marcas de Microsoft.</p>
+  </footer>
+</body>
+</html>
