@@ -3,34 +3,52 @@
 document.documentElement.classList.remove("sin-guion");
 const quieto = matchMedia("(prefers-reduced-motion: reduce)");
 
-// Traducción. Se muestra sola una vez, cuando el artículo está a la vista; después manda el lector.
+// Traducción. Se muestra sola una vez, cuando el artículo está a la vista; después manda quien lee.
 {
   const escena = document.querySelector(".faro");
-  const boton = escena.querySelector(".boton");
-  const original = escena.querySelector(".en");
-  let traducida = false;
+  const carta = escena.querySelector(".carta");
+  const haz = carta.querySelector(".haz");
+  const opciones = [...escena.querySelectorAll(".idiomas input")];
+  const [original, principal] = opciones;
   let tocada = false;
-  const poner = valor => {
-    traducida = valor;
-    escena.classList.toggle("traducida", valor);
-    original.setAttribute("aria-hidden", valor);
-    boton.textContent = valor ? "Ver el original" : "Traducir";
+  let barridos = [];
+  let actual = carta.querySelector(".original");
+  // El navegador puede recordar otra opción al volver a la página.
+  original.checked = true;
+  actual.classList.add("encima");
+
+  const poner = opcion => {
+    const siguiente = carta.querySelector(`article[lang="${opcion.value}"]`);
+    if (siguiente === actual) return;
+    opcion.checked = true;
+    barridos.forEach(barrido => barrido.cancel());
+    carta.querySelectorAll("article").forEach(articulo => articulo.classList.remove("encima", "debajo"));
+    actual.classList.add("debajo");
+    siguiente.classList.add("encima");
+    const anterior = actual;
+    actual = siguiente;
+    if (quieto.matches) return anterior.classList.remove("debajo");
+    const ritmo = { duration: 1100, easing: "cubic-bezier(0.6, 0, 0.2, 1)" };
+    const texto = siguiente.animate({ clipPath: ["inset(0 100% 0 0)", "inset(0)"] }, ritmo);
+    barridos = [texto, haz.animate({ left: ["0", "calc(100% + 9rem)"] }, ritmo)];
+    texto.onfinish = () => anterior.classList.remove("debajo");
   };
-  const cambiar = () => { tocada = true; poner(!traducida); };
-  boton.addEventListener("click", cambiar);
+  opciones.forEach(opcion => opcion.addEventListener("change", () => { tocada = true; poner(opcion); }));
   // La T solo actúa dentro de la escena, para no estorbar a quien maneja el navegador con la voz.
   escena.tabIndex = -1;
   escena.style.outline = "none";
   escena.addEventListener("keydown", e => {
-    if (e.key.toLowerCase() === "t" && !e.ctrlKey && !e.altKey && !e.metaKey && !e.repeat) cambiar();
+    if (e.key.toLowerCase() !== "t" || e.ctrlKey || e.altKey || e.metaKey || e.repeat) return;
+    tocada = true;
+    poner(original.checked ? principal : original);
   });
   if (!quieto.matches) {
     const vigia = new IntersectionObserver(([entrada]) => {
       if (!entrada.isIntersecting) return;
       vigia.disconnect();
-      setTimeout(() => { if (!tocada && !escena.contains(document.activeElement)) poner(true); }, 1600);
+      setTimeout(() => { if (!tocada && !escena.contains(document.activeElement)) poner(principal); }, 1600);
     }, { threshold: 0.6 });
-    vigia.observe(escena.querySelector(".carta h3"));
+    vigia.observe(carta.querySelector("h3"));
   }
 }
 
@@ -42,7 +60,7 @@ const quieto = matchMedia("(prefers-reduced-motion: reduce)");
     const p = Number(control.value);
     escena.style.setProperty("--p", `${p}%`);
     escena.classList.toggle("anochece", p < 50);
-    control.setAttribute("aria-valuetext", `${p} % con el tema claro`);
+    control.setAttribute("aria-valuetext", `${p} ${control.dataset.valor}`);
   };
   control.addEventListener("input", mover);
   mover();
@@ -51,7 +69,7 @@ const quieto = matchMedia("(prefers-reduced-motion: reduce)");
 // Tamaño del texto: los cinco de la aplicación, ampliados para que se vea la diferencia.
 {
   const control = document.querySelector(".tamano input");
-  const nombres = ["Pequeño", "Normal", "Grande", "Muy grande", "Enorme"];
+  const nombres = control.dataset.nombres.split(",");
   const cuerpos = [14, 16, 18, 20, 24];
   const muestra = document.querySelector(".tamano .muestra span");
   const mover = () => {
@@ -63,33 +81,58 @@ const quieto = matchMedia("(prefers-reduced-motion: reduce)");
   mover();
 }
 
-// Marea de puntos: cada columna es un día y cada fila, una hora. Se mueve al abrir la página y después solo al desplazarla.
+// Marea de puntos: cada columna es un día y cada fila, una hora. Sube deprisa al abrir la página y después sigue despacio,
+// sin parar, mientras se ve. Se detiene con el botón, y no se mueve si el sistema pide menos movimiento.
 {
   const lienzo = document.querySelector(".apertura canvas");
+  const boton = document.querySelector(".pausa");
   const c = lienzo.getContext("2d");
-  let ancho, alto, pendiente = false;
-  const inicio = performance.now();
-  const DURACION = 4500;
+  const PASO = 26;
+  const VUELTA = 2 * Math.PI;
+  let ancho = 0, alto = 0, pendiente = false, parada = false;
+  let tiempo = 0; // Segundos de movimiento, sin contar las pausas.
+  let anterior = null, pintada = 0, altura = -1;
+  const seMueve = () => !parada && !quieto.matches;
+
   const dibujar = ahora => {
     pendiente = false;
-    const t = quieto.matches ? 1 : Math.min(1, (ahora - inicio) / DURACION);
-    const fase = (1 - (1 - t) ** 3) * 3 + (quieto.matches ? 0 : scrollY / 420);
+    // Pasada la entrada bastan 30 fotogramas por segundo, salvo al desplazar la página.
+    if (seMueve() && tiempo > 4.5 && scrollY === altura && ahora - pintada < 30) return pedir();
+    pintada = ahora;
+    altura = scrollY;
+    // Tras una pausa o al volver a la pestaña, sigue donde estaba.
+    if (seMueve() && anterior !== null) tiempo += Math.min(0.1, (ahora - anterior) / 1000);
+    anterior = seMueve() ? ahora : null;
+    const entrada = quieto.matches ? 1 : 1 - (1 - Math.min(1, tiempo / 4.5)) ** 3;
+    const fase = entrada * 3 + tiempo * 0.45 + (quieto.matches ? 0 : scrollY / 420);
     c.clearRect(0, 0, ancho, alto);
-    const paso = 26;
-    for (let x = 0; x * paso < ancho + paso; x++) {
+    const bajas = new Path2D();
+    const altas = new Path2D();
+    // Solo las filas que se ven, y algunas más por si la página se desplaza antes de volver a dibujar.
+    const primera = Math.max(0, Math.floor((scrollY - 300) / PASO));
+    const ultima = Math.min(alto + PASO, scrollY + innerHeight + 300) / PASO;
+    for (let x = 0; x * PASO < ancho + PASO; x++) {
       const viva = 0.62 + 0.38 * Math.cos(x / 5.4 - fase * 0.35);
-      for (let y = 0; y * paso < alto + paso; y++) {
+      for (let y = primera; y < ultima; y++) {
         const h = Math.cos(y / 2.1 - x / 3.4 + fase) * viva;
         const r = 1 + 7 * Math.max(0, (h + 0.35) / 1.35) ** 1.4;
-        c.fillStyle = h > 0.72 ? "#f7bd45" : "#1c6257";
-        c.beginPath();
-        c.arc(x * paso, y * paso, r, 0, 7);
-        c.fill();
+        const trama = h > 0.72 ? altas : bajas;
+        trama.moveTo(x * PASO + r, y * PASO);
+        trama.arc(x * PASO, y * PASO, r, 0, VUELTA);
       }
     }
-    if (t < 1) pedir();
+    c.fillStyle = "#1c6257";
+    c.fill(bajas);
+    c.fillStyle = "#f7bd45";
+    c.fill(altas);
+    if (seMueve()) pedir();
   };
-  const pedir = () => { if (!pendiente && scrollY < alto) { pendiente = true; requestAnimationFrame(dibujar); } };
+  const pedir = () => {
+    if (pendiente) return;
+    if (scrollY >= alto) { anterior = null; return; }
+    pendiente = true;
+    requestAnimationFrame(dibujar);
+  };
   const medir = () => {
     const d = Math.min(devicePixelRatio, 2);
     ancho = lienzo.clientWidth;
@@ -97,8 +140,18 @@ const quieto = matchMedia("(prefers-reduced-motion: reduce)");
     lienzo.width = ancho * d;
     lienzo.height = alto * d;
     c.setTransform(d, 0, 0, d, 0, 0);
+    altura = -1;
     pedir();
   };
+  const etiquetas = [boton.getAttribute("aria-label"), boton.dataset.seguir];
+  boton.addEventListener("click", () => {
+    parada = !parada;
+    boton.classList.toggle("parada", parada);
+    boton.setAttribute("aria-label", etiquetas[Number(parada)]);
+    pedir();
+  });
+  addEventListener("resize", pedir);
+  quieto.addEventListener("change", pedir);
   new ResizeObserver(medir).observe(lienzo);
   addEventListener("scroll", pedir, { passive: true });
 }

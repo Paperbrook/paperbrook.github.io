@@ -45,10 +45,10 @@ h3 { font-size: clamp(1.625rem, 2.6vw, 2.25rem); line-height: 1.12; letter-spaci
   gap: 2rem;
   height: 3.5rem;
   padding-inline: var(--margen);
-  background: rgb(6 32 29 / 92%);
+  /* Opaca: con «backdrop-filter» y el fondo en movimiento, los fotogramas bajan a la mitad en una gráfica integrada. */
+  background: var(--noche);
   color: #fff;
   font-size: 0.9375rem;
-  backdrop-filter: blur(20px) saturate(1.6);
 }
 .cabecera a { padding-block: 0.75rem; text-decoration: none; }
 .cabecera a:hover { color: var(--faro); }
@@ -57,37 +57,55 @@ h3 { font-size: clamp(1.625rem, 2.6vw, 2.25rem); line-height: 1.12; letter-spaci
 /* Apertura */
 .apertura { padding-top: clamp(7.5rem, 15vh, 10rem); padding-bottom: clamp(5rem, 9vw, 8rem); color: #fff; text-align: center; overflow: clip; }
 .apertura canvas { position: absolute; inset: 0; width: 100%; height: 100%; mask: radial-gradient(ellipse 46rem 27rem at 50% 19rem, transparent 62%, #000) intersect, linear-gradient(#000 75%, transparent); }
-.apertura > :not(canvas) { position: relative; }
+.apertura > :not(canvas, .pausa) { position: relative; }
 .apertura h1 { max-width: 12em; margin-inline: auto; }
+.apertura .entrada, .faro .entrada { text-wrap: balance; }
 .apertura .entrada { max-width: 35rem; margin: 1.75rem auto 0; color: #d5e6df; }
 .pronto { text-wrap: balance; margin-top: 2rem; color: var(--faro); font-weight: 600; }
 .ventana { display: block; margin-top: clamp(3rem, 6vw, 4.5rem); perspective: 1800px; perspective-origin: 50% 0; }
 .ventana img { width: 100%; border-radius: 0.75rem; box-shadow: 0 3rem 7rem rgb(0 0 0 / 55%); transform-origin: 50% 0; }
+
+/* En el margen de la primera pantalla. Si no cabe, debajo de la ventana. */
+.pausa { position: absolute; z-index: 1; right: 1.5rem; bottom: 1.5rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 50%; background: rgb(255 255 255 / 14%); color: #fff; cursor: pointer; }
+.pausa:hover { background: rgb(255 255 255 / 26%); }
+.pausa .seguir, .pausa.parada .parar { display: none; }
+.pausa.parada .seguir { display: block; }
+.sin-guion .pausa { display: none; }
+@media (min-width: 84rem) {
+  .pausa { top: calc(100svh - 4.25rem); bottom: auto; }
+}
 
 /* Declaración: las palabras se encienden al avanzar */
 .declaracion { background: var(--papel); }
 .declaracion p { text-wrap: pretty; max-width: 21em; margin-inline: auto; font: 600 clamp(2rem, 4.7vw, 4.125rem)/1.14 var(--titulo); letter-spacing: -0.035em; }
 
 /* Traducción: el haz del faro cambia el idioma */
-.faro { background: var(--mar); color: #fff; }
-.faro .texto { max-width: 46rem; margin: 0 auto clamp(3rem, 6vw, 5rem); text-align: center; }
-.faro .texto p { margin-top: 1.5rem; color: #c5d8dc; }
+.faro { padding-top: clamp(5rem, 7.5vw, 6.5rem); background: var(--mar); color: #fff; }
+.faro .texto { margin-inline: auto; text-align: center; }
+.faro h2 span { display: inline-block; }
+.faro h2 { font-size: clamp(2.375rem, 5.4vw, 4.875rem); }
+.faro .entrada { max-width: 46rem; margin: 1.5rem auto 0; color: #c5d8dc; }
+.idiomas { display: flex; flex-wrap: wrap; justify-content: center; width: fit-content; margin: clamp(1.75rem, 3vw, 2.5rem) auto; border: 0; }
+.idiomas legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.idiomas label { position: relative; display: flex; align-items: baseline; gap: 0.4em; padding: 0.75rem 1.375rem; border-radius: 2rem; color: #c5d8dc; font-weight: 600; cursor: pointer; transition: background-color 200ms, color 200ms; }
+.idiomas label:hover { color: #fff; }
+.idiomas label:has(:checked) { background: var(--faro); color: #1c1400; }
+.idiomas label:has(:focus-visible) { outline: 3px solid #fff; outline-offset: 2px; }
+.idiomas input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.idiomas small { font-size: 0.875rem; font-weight: 400; }
 .carta { position: relative; display: grid; overflow: clip; border-radius: 1.75rem; background: var(--papel); color: var(--tinta); }
-.carta article { grid-area: 1 / 1; padding: clamp(1.75rem, 5vw, 4.5rem); background: var(--papel); }
+.carta article { grid-area: 1 / 1; padding: clamp(1.75rem, 5vw, 4.5rem); background: var(--papel); visibility: hidden; }
+.carta article.debajo { visibility: visible; }
+.carta article.encima { z-index: 1; visibility: visible; }
 .carta h3 { max-width: 14em; font-size: clamp(2rem, 4.6vw, 3.75rem); line-height: 1.05; letter-spacing: -0.035em; }
 .carta .fuente { margin-top: 1rem; color: var(--tinta-2); font-size: 1rem; }
 .carta .cuerpo { max-width: 36em; margin-top: 2rem; font: 400 clamp(1.125rem, 1.7vw, 1.375rem)/1.55 var(--titulo); }
-.carta .es { --corte: 0%; clip-path: inset(0 calc(100% - var(--corte)) 0 0); transition: clip-path 1.3s cubic-bezier(0.6, 0, 0.2, 1), visibility 0s 1.3s; visibility: hidden; }
-.carta .haz { position: absolute; z-index: 1; inset: 0 auto 0 0; width: 9rem; translate: -9rem 0; background: linear-gradient(90deg, transparent, rgb(247 189 69 / 75%)); transition: left 1.3s cubic-bezier(0.6, 0, 0.2, 1); pointer-events: none; }
-.traducida .es { --corte: 100%; visibility: visible; transition-delay: 0s; }
-.traducida .haz { left: calc(100% + 9rem); }
-.mando { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem 1.5rem; margin-top: 2rem; }
-.mando p { color: #c5d8dc; font-size: 1rem; }
-.boton { min-height: 3.25rem; padding: 0 1.75rem; border: 0; border-radius: 2rem; background: var(--faro); color: #1c1400; font: 600 1.125rem var(--letra); cursor: pointer; transition: scale 120ms; }
-.boton:hover { background: #ffd070; }
-.boton:active { scale: 0.96; }
-.sin-guion .es { grid-area: 2 / 1; clip-path: none; visibility: visible; border-top: 1px solid #0002; }
-.sin-guion .haz, .sin-guion .mando { display: none; }
+.carta .haz { position: absolute; z-index: 2; inset: 0 auto 0 0; width: 9rem; translate: -9rem 0; background: linear-gradient(90deg, transparent, rgb(247 189 69 / 75%)); pointer-events: none; }
+.nota { max-width: 44rem; margin: 2rem auto 0; color: #c5d8dc; font-size: 1rem; text-align: center; text-wrap: pretty; }
+.sin-guion .carta article { grid-area: auto; }
+.sin-guion .carta .original, .sin-guion .carta .principal { visibility: visible; }
+.sin-guion .carta .principal { border-top: 1px solid #0002; }
+.sin-guion .carta .otra, .sin-guion .haz, .sin-guion .idiomas { display: none; }
 
 /* Día y noche: al pasar de la mitad, anochece en toda la escena */
 .dia {
@@ -164,11 +182,12 @@ kbd { display: grid; place-items: center; min-width: 4rem; height: 4rem; padding
   .carpetas img { width: 100%; margin: 0 -1.75rem -1.75rem auto; }
 }
 @media (max-width: 40rem) {
-  .apertura canvas { mask: linear-gradient(transparent 24rem, #000 32rem, #000 80%, transparent); }
+  .apertura canvas { mask: linear-gradient(transparent 35rem, #000 42rem, #000 80%, transparent); }
   body { font-size: 1.0625rem; }
   .cabecera { gap: 1.25rem; }
   .cabecera .seccion { display: none; }
   .carta { margin-inline: -0.5rem; }
+  .idiomas label { padding: 0.625rem 0.9375rem; }
   .privado .columnas { grid-template-columns: 1fr; }
 }
 
@@ -185,9 +204,10 @@ kbd { display: grid; place-items: center; min-width: 4rem; height: 4rem; padding
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .dia, .carta .es, .carta .haz, .boton, .tamano .muestra span { transition: none; }
-  .carta .haz { display: none; }
+  .dia, .idiomas label, .tamano .muestra span { transition: none; }
+  .carta .haz, .pausa { display: none; }
 }
 @media (forced-colors: active) {
   .comparador::after, .tirador { forced-color-adjust: none; }
+  .idiomas label:has(:checked) { forced-color-adjust: none; background: Highlight; color: HighlightText; }
 }

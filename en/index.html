@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en" class="sin-guion">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Paperbrook, a news reader for Windows</title>
+  <meta name="description" content="Paperbrook gathers the new articles from the websites you follow in one window, and translates them between five languages on your own computer. Free, for Windows.">
+  <link rel="canonical" href="https://paperbrook.github.io/en/">
+  <link rel="alternate" hreflang="es" href="https://paperbrook.github.io/">
+  <link rel="alternate" hreflang="en" href="https://paperbrook.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://paperbrook.github.io/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:title" content="Paperbrook, a news reader for Windows">
+  <meta property="og:description" content="Read the websites you follow, all in one place.">
+  <meta property="og:url" content="https://paperbrook.github.io/en/">
+  <meta property="og:image" content="https://paperbrook.github.io/img/compartir-en.png">
+  <meta property="og:image:alt" content="The Paperbrook window, with the feeds, the article list and an open article">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+  <link rel="preload" href="../fuentes/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../css/portada.css">
+  <script src="../js/portada.js" defer></script>
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="./"><img src="../img/icono.svg" width="26" height="26" alt="">Paperbrook</a>
+    <a class="seccion" href="#translation">Translation</a>
+    <a class="seccion" href="#reading">Reading</a>
+    <a class="seccion" href="#privacy">Privacy</a>
+    <a href="../" lang="es" hreflang="es">Español</a>
+  </header>
+
+  <main>
+    <section class="escena apertura">
+      <canvas aria-hidden="true"></canvas>
+      <h1>Read the websites you follow, all in one place</h1>
+      <p class="entrada">Paperbrook gathers the latest from each of them on your Windows PC, so all you have to do is sit down and read.</p>
+      <p class="pronto">Coming soon to the Microsoft Store, free</p>
+      <picture class="ventana">
+          <source media="(max-width: 40rem)" type="image/avif" srcset="../img/ventana-movil-claro-en-560.avif 560w, ../img/ventana-movil-claro-en-1045.avif 1045w" sizes="calc(100vw - 48px)" width="1045" height="992">
+          <source media="(max-width: 40rem)" type="image/webp" srcset="../img/ventana-movil-claro-en-560.webp 560w, ../img/ventana-movil-claro-en-1045.webp 1045w" sizes="calc(100vw - 48px)" width="1045" height="992">
+          <source type="image/avif" srcset="../img/ventana-claro-en-800.avif 800w, ../img/ventana-claro-en-1152.avif 1152w, ../img/ventana-claro-en-1798.avif 1798w" sizes="min(100vw - 48px, 1152px)">
+          <img src="../img/ventana-claro-en-1152.webp" srcset="../img/ventana-claro-en-800.webp 800w, ../img/ventana-claro-en-1152.webp 1152w, ../img/ventana-claro-en-1798.webp 1798w" sizes="min(100vw - 48px, 1152px)" width="1798" height="1092" fetchpriority="high" alt="An article open in Paperbrook, with a large title, the feed name and author to one side, the text in a column and an illustration">
+        </picture>
+      <button class="pausa" type="button" aria-label="Pause the background animation" data-seguir="Resume the background animation"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="parar" d="M5 3h3.500v14H5zM11.500 3H15v14h-3.500z"/><path class="seguir" d="M5.500 2.800 17 10 5.500 17.200z"/></svg></button>
+    </section>
+
+    <section class="escena declaracion">
+      <p><span>That</span> <span>blog</span> <span>you</span> <span>love.</span> <span>Your</span> <span>local</span> <span>paper.</span> <span>The</span> <span>recipe</span> <span>site</span> <span>you</span> <span>always</span> <span>forget</span> <span>to</span> <span>check.</span> <span>Paperbrook</span> <span>brings</span> <span>you</span> <span>what’s</span> <span>new</span> <span>from</span> <span>all</span> <span>of</span> <span>them,</span> <span>sorts</span> <span>it</span> <span>by</span> <span>date</span> <span>and</span> <span>remembers</span> <span>what</span> <span>you</span> <span>still</span> <span>have</span> <span>to</span> <span>read.</span></p>
+    </section>
+
+    <section class="escena faro" id="translation" aria-label="Translation">
+      <div class="texto">
+        <h2><span>They wrote it in Spanish.</span> <span>Read it in English.</span></h2>
+        <p class="entrada">Or in French, Italian or Portuguese, and from any of the five. The translation happens on your computer, and the article isn’t sent to anyone.</p>
+      </div>
+      <fieldset class="idiomas">
+        <legend>Language of the article</legend>
+        <label><input type="radio" name="idioma" value="es" checked><span lang="es">Español</span><small>original</small></label>
+        <label><input type="radio" name="idioma" value="en"><span lang="en">English</span></label>
+        <label><input type="radio" name="idioma" value="fr"><span lang="fr">Français</span></label>
+        <label><input type="radio" name="idioma" value="it"><span lang="it">Italiano</span></label>
+        <label><input type="radio" name="idioma" value="pt"><span lang="pt">Português</span></label>
+      </fieldset>
+      <div class="carta">
+        <article class="original" lang="es">
+          <h3>Cómo distinguir un faro de otro por la noche</h3>
+          <p class="fuente">Luz de puerto</p>
+          <div class="cuerpo">
+            <p>Desde la cubierta de un barco, todos los faros parecen iguales: un punto blanco en una costa negra. Lo que los distingue es el ritmo. Cada luz repite su propia serie de destellos y pausas, y no hay dos vecinos que compartan la misma.</p>
+          </div>
+        </article>
+        <article class="principal" lang="en">
+          <h3>How to distinguish one lighthouse from another at night</h3>
+          <p class="fuente">Luz de puerto. Machine translation, may contain errors</p>
+          <div class="cuerpo">
+            <p>From the deck of a ship, all the lighthouses look the same: a white dot on a black coast. What distinguishes them is rhythm. Each light repeats its own series of flashes and pauses, and no two neighbors share it.</p>
+          </div>
+        </article>
+        <article class="otra" lang="fr">
+          <h3>Comment distinguer un phare d’un autre la nuit</h3>
+          <p class="fuente">Luz de puerto. <span lang="en">Machine translation, may contain errors</span></p>
+          <div class="cuerpo">
+            <p>Depuis le pont d’un navire, tous les phares se ressemblent: un point blanc sur une côte noire. Ce qui les distingue, c’est le rythme. Chaque lumière répète sa propre série de flashs et de pauses, et aucun voisin ne la partage.</p>
+          </div>
+        </article>
+        <article class="otra" lang="it">
+          <h3>Come distinguere un faro da un altro di notte</h3>
+          <p class="fuente">Luz de puerto. <span lang="en">Machine translation, may contain errors</span></p>
+          <div class="cuerpo">
+            <p>Dal ponte di una nave, tutti i fari sembrano uguali: un punto bianco su una costa nera. Ciò che li distingue è il ritmo. Ogni luce ripete la propria serie di flash e pause, e non due vicini la condividono.</p>
+          </div>
+        </article>
+        <article class="otra" lang="pt">
+          <h3>Como distinguir um farol de outro à noite</h3>
+          <p class="fuente">Luz de puerto. <span lang="en">Machine translation, may contain errors</span></p>
+          <div class="cuerpo">
+            <p>Do convés de um navio, todos os faróis parecem iguais: um ponto branco em uma costa negra. O que os distingue é o ritmo. Cada luz repete sua própria série de flashes e pausas, e não há dois vizinhos que a compartilhem.</p>
+          </div>
+        </article>
+        <div class="haz" aria-hidden="true"></div>
+      </div>
+      <p class="nota">These are real Paperbrook translations, unedited. English to Spanish works right away. The other languages need a model that is downloaded just once, and Paperbrook asks you first.</p>
+    </section>
+
+    <section class="escena dia" id="reading">
+      <div>
+        <h2>By day and by night</h2>
+        <p class="entrada">A clean page and good type, wherever the article comes from. When Windows goes dark, so does Paperbrook. Drag to see it.</p>
+      </div>
+      <div class="comparador">
+        <picture>
+          <source type="image/avif" srcset="../img/lectura-claro-en-564.avif 564w, ../img/lectura-claro-en-1060.avif 1060w" sizes="(max-width: 56rem) 100vw, 640px">
+          <img src="../img/lectura-claro-en-1060.webp" srcset="../img/lectura-claro-en-564.webp 564w, ../img/lectura-claro-en-1060.webp 1060w" sizes="(max-width: 56rem) 100vw, 640px" width="1060" height="992" loading="lazy" alt="An article in Paperbrook with the light theme">
+        </picture>
+        <picture>
+          <source type="image/avif" srcset="../img/lectura-oscuro-en-564.avif 564w, ../img/lectura-oscuro-en-1060.avif 1060w" sizes="(max-width: 56rem) 100vw, 640px">
+          <img class="noche" src="../img/lectura-oscuro-en-1060.webp" srcset="../img/lectura-oscuro-en-564.webp 564w, ../img/lectura-oscuro-en-1060.webp 1060w" sizes="(max-width: 56rem) 100vw, 640px" width="1060" height="992" loading="lazy" alt="The same article with the dark theme">
+        </picture>
+        <span class="tirador" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>
+        <input type="range" min="0" max="100" value="62" autocomplete="off" aria-label="Compare the light and dark themes" data-valor="% in the light theme">
+      </div>
+    </section>
+
+    <section class="escena mosaico">
+      <h2>Your way, from day one</h2>
+      <div class="piezas">
+        <div class="pieza carpetas">
+          <h3>Everything in its folder</h3>
+          <p>News on one side and guilty pleasures on the other. Open only what you’re in the mood for, and find any article by a word you remember.</p>
+          <picture>
+            <source type="image/avif" srcset="../img/orden-claro-en-736.avif">
+            <img src="../img/orden-claro-en-736.webp" width="736" height="700" loading="lazy" alt="Feeds pane with six folders and the article list for Science">
+          </picture>
+        </div>
+        <div class="pieza tamano">
+          <h3>Text the size you want</h3>
+          <div class="muestra"><span>Large</span></div>
+          <input type="range" min="0" max="4" value="2" autocomplete="off" aria-label="Text size" data-nombres="Small,Normal,Large,Very large,Huge">
+          <p>Five sizes for the article.</p>
+        </div>
+        <div class="pieza destacado">
+          <svg viewBox="0 0 24 24" fill="#3d2c00" aria-hidden="true"><path d="m12 2 3 6.500 7 .8-5.200 4.800 1.400 7L12 17.600l-6.200 3.500 1.400-7L2 9.300l7-.8z"/></svg>
+          <h3>Keep the ones worth a second read</h3>
+          <p>Star them and they’ll always be at hand.</p>
+        </div>
+        <div class="pieza teclado">
+          <div class="teclas" aria-hidden="true"><kbd>Space</kbd><kbd>N</kbd><kbd>S</kbd><kbd>T</kbd></div>
+          <h3>Hands on the keyboard</h3>
+          <p>Space scrolls and moves on to the next one, N jumps to the next unread, S stars and T translates.</p>
+        </div>
+        <div class="pieza mudanza">
+          <div class="opml" aria-hidden="true">.opml</div>
+          <h3>Bring what you already follow</h3>
+          <p>Import the subscriptions from your current reader. And if you ever leave, take them with you.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="escena privado" id="privacy">
+      <h2>What you read is your business</h2>
+      <div class="columnas">
+        <p class="entrada">There’s no account to create. There are no ads from Paperbrook and no usage statistics. Your subscriptions and what you’ve read stay on your computer.</p>
+        <p class="entrada">Paperbrook goes straight to each website for its articles, as your browser would. It asks before downloading a translation model. It’s all explained in the <a href="privacy/">privacy policy</a>.</p>
+      </div>
+    </section>
+
+    <section class="escena cierre">
+      <img src="../img/icono.svg" width="128" height="128" alt="">
+      <h2>Start reading</h2>
+      <p class="entrada">Free. Coming soon to the Microsoft Store.</p>
+      <p class="requisitos">For 64-bit (x64) Windows 11 and Windows 10, version 2004 or later. In English and Spanish. Reads RSS, Atom and JSON Feed.</p>
+      <p class="autor">I’m Sergio, and I make Paperbrook. If something doesn’t work or you miss something, write to me at <a href="mailto:paperbrook.app@gmail.com">paperbrook.app@gmail.com</a>.</p>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <nav aria-label="Footer">
+      <a href="privacy/">Privacy policy</a>
+      <a href="../" lang="es" hreflang="es">Español</a>
+      <a href="../fuentes/OFL.txt">License of the Literata typeface</a>
+    </nav>
+    <p>© 2026 Sergio JZ. The component licenses can be read in the application. Windows and Microsoft Store are trademarks of Microsoft.</p>
+  </footer>
+</body>
+</html>

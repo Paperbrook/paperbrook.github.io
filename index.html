@@ -5,10 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Paperbrook, lector de noticias para Windows</title>
-  <meta name="description" content="Paperbrook reúne en una ventana los artículos nuevos de las webs que sigues, y traduce los que están en inglés en tu propio equipo. Gratis, para Windows.">
+  <meta name="description" content="Paperbrook reúne en una ventana los artículos nuevos de las webs que sigues, y los traduce entre cinco idiomas en tu propio equipo. Gratis, para Windows.">
   <link rel="canonical" href="https://paperbrook.github.io/">
+  <link rel="alternate" hreflang="es" href="https://paperbrook.github.io/">
+  <link rel="alternate" hreflang="en" href="https://paperbrook.github.io/en/">
+  <link rel="alternate" hreflang="x-default" href="https://paperbrook.github.io/en/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
   <meta property="og:title" content="Paperbrook, lector de noticias para Windows">
   <meta property="og:description" content="Lee las webs que sigues sin ir a buscarlas.">
   <meta property="og:url" content="https://paperbrook.github.io/">
@@ -25,7 +29,8 @@
     <a class="marca" href="./"><img src="img/icono.svg" width="26" height="26" alt="">Paperbrook</a>
     <a class="seccion" href="#traduccion">Traducción</a>
     <a class="seccion" href="#lectura">Lectura</a>
-    <a href="#privacidad">Privacidad</a>
+    <a class="seccion" href="#privacidad">Privacidad</a>
+    <a href="en/" lang="en" hreflang="en">English</a>
   </header>
 
   <main>
@@ -40,6 +45,7 @@
           <source type="image/avif" srcset="img/ventana-claro-800.avif 800w, img/ventana-claro-1152.avif 1152w, img/ventana-claro-1798.avif 1798w" sizes="min(100vw - 48px, 1152px)">
           <img src="img/ventana-claro-1152.webp" srcset="img/ventana-claro-800.webp 800w, img/ventana-claro-1152.webp 1152w, img/ventana-claro-1798.webp 1798w" sizes="min(100vw - 48px, 1152px)" width="1798" height="1092" fetchpriority="high" alt="Un artículo abierto en Paperbrook, con el título grande, el nombre de la fuente y el autor a un lado, el texto en una columna y una ilustración">
         </picture>
+      <button class="pausa" type="button" aria-label="Pausar la animación del fondo" data-seguir="Reanudar la animación del fondo"><svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path class="parar" d="M5 3h3.500v14H5zM11.500 3H15v14h-3.500z"/><path class="seguir" d="M5.500 2.800 17 10 5.500 17.200z"/></svg></button>
     </section>
 
     <section class="escena declaracion">
@@ -48,30 +54,56 @@
 
     <section class="escena faro" id="traduccion" aria-label="Traducción">
       <div class="texto">
-        <h2>Lo escribieron en inglés. Léelo en español.</h2>
-        <p class="entrada">Pulsa «Traducir» y el artículo cambia de idioma en unos segundos. Ocurre en tu equipo, también sin conexión.</p>
+        <h2><span>Lo escribieron en inglés.</span> <span>Léelo en español.</span></h2>
+        <p class="entrada">O en francés, italiano o portugués, y desde cualquiera de los cinco. La traducción se hace en tu equipo, y el artículo no se envía a nadie.</p>
       </div>
+      <fieldset class="idiomas">
+        <legend>Idioma del artículo</legend>
+        <label><input type="radio" name="idioma" value="en" checked><span lang="en">English</span><small>original</small></label>
+        <label><input type="radio" name="idioma" value="es"><span lang="es">Español</span></label>
+        <label><input type="radio" name="idioma" value="fr"><span lang="fr">Français</span></label>
+        <label><input type="radio" name="idioma" value="it"><span lang="it">Italiano</span></label>
+        <label><input type="radio" name="idioma" value="pt"><span lang="pt">Português</span></label>
+      </fieldset>
       <div class="carta">
-        <article class="en" lang="en">
+        <article class="original" lang="en">
           <h3>How to tell one lighthouse from another at night</h3>
           <p class="fuente">Harbour Light</p>
           <div class="cuerpo">
             <p>From the deck of a ship, every lighthouse looks the same: a white point on a black coast. What sets them apart is rhythm. Each light repeats its own pattern of flashes and pauses, and no two neighbours share the same one.</p>
           </div>
         </article>
-        <article class="es">
+        <article class="principal" lang="es">
           <h3>Cómo distinguir un faro de otro por la noche</h3>
           <p class="fuente">Harbour Light. Traducción automática, puede contener errores</p>
           <div class="cuerpo">
             <p>Desde la cubierta de un barco, cada faro se ve igual: un punto blanco en una costa negra. Lo que los diferencia es el ritmo. Cada luz repite su propio patrón de destellos y pausas, y no hay dos vecinos que compartan el mismo.</p>
           </div>
         </article>
+        <article class="otra" lang="fr">
+          <h3>Comment dire un phare d’un autre la nuit</h3>
+          <p class="fuente">Harbour Light. <span lang="es">Traducción automática, puede contener errores</span></p>
+          <div class="cuerpo">
+            <p>Depuis le pont d’un navire, chaque phare se ressemble: un point blanc sur une côte noire. Ce qui les distingue, c’est le rythme. Chaque lumière répète son propre motif de flashs et de pauses, et aucun voisin ne partage le même.</p>
+          </div>
+        </article>
+        <article class="otra" lang="it">
+          <h3>Come distinguere un faro da un altro di notte</h3>
+          <p class="fuente">Harbour Light. <span lang="es">Traducción automática, puede contener errores</span></p>
+          <div class="cuerpo">
+            <p>Dal ponte di una nave, ogni faro sembra lo stesso: un punto bianco su una costa nera. Quello che li distingue è il ritmo. Ogni luce ripete il proprio modello di flash e pause, e nessun due vicini condividono lo stesso.</p>
+          </div>
+        </article>
+        <article class="otra" lang="pt">
+          <h3>Como distinguir um farol de outro à noite</h3>
+          <p class="fuente">Harbour Light. <span lang="es">Traducción automática, puede contener errores</span></p>
+          <div class="cuerpo">
+            <p>Do convés de um navio, cada farol parece o mesmo: um ponto branco em uma costa negra. O que os diferencia é o ritmo. Cada luz repete seu próprio padrão de flashes e pausas, e não há dois vizinhos que compartilhem o mesmo.</p>
+          </div>
+        </article>
         <div class="haz" aria-hidden="true"></div>
       </div>
-      <div class="mando">
-        <button class="boton" type="button">Traducir</button>
-        <p>Es la traducción real de Paperbrook, sin retocar</p>
-      </div>
+      <p class="nota">Son traducciones reales de Paperbrook, sin retocar. Del inglés al español funciona desde el primer momento. Para los demás idiomas hay que descargar un modelo una sola vez, y Paperbrook te pide permiso.</p>
     </section>
 
     <section class="escena dia" id="lectura">
@@ -89,7 +121,7 @@
           <img class="noche" src="img/lectura-oscuro-1060.webp" srcset="img/lectura-oscuro-564.webp 564w, img/lectura-oscuro-1060.webp 1060w" sizes="(max-width: 56rem) 100vw, 640px" width="1060" height="992" loading="lazy" alt="El mismo artículo con el tema oscuro">
         </picture>
         <span class="tirador" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg></span>
-        <input type="range" min="0" max="100" value="62" autocomplete="off" aria-label="Comparar el tema claro y el oscuro">
+        <input type="range" min="0" max="100" value="62" autocomplete="off" aria-label="Comparar el tema claro y el oscuro" data-valor="% con el tema claro">
       </div>
     </section>
 
@@ -106,8 +138,8 @@
         </div>
         <div class="pieza tamano">
           <h3>La letra, como la quieras</h3>
-          <div class="muestra"><span>Normal</span></div>
-          <input type="range" min="0" max="4" value="2" autocomplete="off" aria-label="Tamaño del texto">
+          <div class="muestra"><span>Grande</span></div>
+          <input type="range" min="0" max="4" value="2" autocomplete="off" aria-label="Tamaño del texto" data-nombres="Pequeño,Normal,Grande,Muy grande,Enorme">
           <p>Cinco tamaños para el artículo.</p>
         </div>
         <div class="pieza destacado">
@@ -132,7 +164,7 @@
       <h2>Lo que lees es cosa tuya</h2>
       <div class="columnas">
         <p class="entrada">No hay que crear una cuenta. No hay anuncios de Paperbrook ni estadísticas de uso. Tus suscripciones y lo que has leído se quedan en tu equipo.</p>
-        <p class="entrada">Paperbrook va directamente a cada web a por sus artículos, como haría tu navegador. Está todo explicado en la <a href="privacidad/">política de privacidad</a>.</p>
+        <p class="entrada">Paperbrook va directamente a cada web a por sus artículos, como haría tu navegador. Si descargas un modelo de traducción, te lo pide antes. Está todo explicado en la <a href="privacidad/">política de privacidad</a>.</p>
       </div>
     </section>
 
@@ -140,7 +172,7 @@
       <img src="img/icono.svg" width="128" height="128" alt="">
       <h2>Ponte a leer</h2>
       <p class="entrada">Gratis. Próximamente en la Microsoft Store.</p>
-      <p class="requisitos">Para Windows 11 y Windows 10 (versión 2004 o posterior) de 64 bits, x64. En español. Lee fuentes RSS, Atom y JSON Feed.</p>
+      <p class="requisitos">Para Windows 11 y Windows 10 (versión 2004 o posterior) de 64 bits, x64. En español y en inglés. Lee fuentes RSS, Atom y JSON Feed.</p>
       <p class="autor">Soy Sergio y hago Paperbrook. Si algo no te funciona o echas algo en falta, escríbeme a <a href="mailto:paperbrook.app@gmail.com">paperbrook.app@gmail.com</a>.</p>
     </section>
   </main>
@@ -148,6 +180,7 @@
   <footer class="pie">
     <nav aria-label="Pie">
       <a href="privacidad/">Política de privacidad</a>
+      <a href="en/" lang="en" hreflang="en">English</a>
       <a href="fuentes/OFL.txt">Licencia de la tipografía Literata</a>
     </nav>
     <p>© 2026 Sergio JZ. Las licencias de los componentes se pueden leer en la aplicación. Windows y Microsoft Store son marcas de Microsoft.</p>
