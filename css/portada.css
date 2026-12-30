@@ -56,12 +56,19 @@ h3 { font-size: clamp(1.625rem, 2.6vw, 2.25rem); line-height: 1.12; letter-spaci
 
 /* Apertura */
 .apertura { padding-top: clamp(7.5rem, 15vh, 10rem); padding-bottom: clamp(5rem, 9vw, 8rem); color: #fff; text-align: center; overflow: clip; }
-.apertura canvas { position: absolute; inset: 0; width: 100%; height: 100%; mask: radial-gradient(ellipse 46rem 27rem at 50% 19rem, transparent 62%, #000) intersect, linear-gradient(#000 75%, transparent); }
+.apertura canvas { position: absolute; inset: 0; width: 100%; height: 100%; mask: radial-gradient(ellipse 46rem 35rem at 50% 25rem, transparent 62%, #000) intersect, linear-gradient(#000 75%, transparent); }
+/* El titular en inglés ocupa dos líneas más anchas. */
+@media (min-width: 40.01rem) {
+  :lang(en) .apertura canvas { mask-image: radial-gradient(ellipse 62rem 33rem at 50% 20rem, transparent 62%, #000), linear-gradient(#000 75%, transparent); }
+}
 .apertura > :not(canvas, .pausa) { position: relative; }
 .apertura h1 { max-width: 12em; margin-inline: auto; }
 .apertura .entrada, .faro .entrada { text-wrap: balance; }
 .apertura .entrada { max-width: 35rem; margin: 1.75rem auto 0; color: #d5e6df; }
-.pronto { text-wrap: balance; margin-top: 2rem; color: var(--faro); font-weight: 600; }
+/* Distintivo oficial de la Microsoft Store: el claro va sobre fondo oscuro y al revés. No se recorta, no se recolorea y conserva su proporción. */
+.tienda { margin-top: 2rem; }
+.tienda a { display: inline-block; vertical-align: top; }
+.gratis { margin-top: 1rem; color: var(--faro); font-weight: 600; }
 .ventana { display: block; margin-top: clamp(3rem, 6vw, 4.5rem); perspective: 1800px; perspective-origin: 50% 0; }
 .ventana img { width: 100%; border-radius: 0.75rem; box-shadow: 0 3rem 7rem rgb(0 0 0 / 55%); transform-origin: 50% 0; }
 
@@ -170,7 +177,7 @@ kbd { display: grid; place-items: center; min-width: 4rem; height: 4rem; padding
 .cierre { background: var(--menta); text-align: center; }
 .cierre > img { width: 8rem; margin: 0 auto 2.5rem; filter: drop-shadow(0 1.5rem 2rem rgb(6 32 29 / 30%)); }
 .cierre .entrada { margin-top: 1.5rem; font-weight: 600; }
-.cierre .requisitos { margin-top: 0.75rem; color: var(--tinta-2); font-size: 1rem; }
+.cierre .requisitos { margin-top: 1.5rem; color: var(--tinta-2); font-size: 1rem; }
 .autor { overflow-wrap: anywhere; max-width: 32em; margin: clamp(4rem, 8vw, 7rem) auto 0; font: 400 clamp(1.375rem, 2.4vw, 1.875rem)/1.42 var(--titulo); text-wrap: pretty; }
 .pie { padding: 2.5rem var(--margen); color: #b5cfc6; font-size: 0.9375rem; }
 .pie nav { display: flex; flex-wrap: wrap; gap: 0 2rem; margin-bottom: 0.75rem; }
