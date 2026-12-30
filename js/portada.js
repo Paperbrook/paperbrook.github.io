@@ -1,4 +1,5 @@
 // Los elementos que se pueden tocar de la portada. Sin este fichero se ve todo el contenido, sin los controles.
+// Al cambiar este fichero, sube también el «?v=» con que lo enlazan las páginas: si no, el navegador puede unir el HTML nuevo con la copia antigua que guarda.
 "use strict";
 document.documentElement.classList.remove("sin-guion");
 const quieto = matchMedia("(prefers-reduced-motion: reduce)");
